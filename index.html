@@ -140,8 +140,8 @@ footer{padding:45px 0 60px;display:flex;justify-content:space-between;gap:20px;c
 
   /* X Banner: all three exactly the same size, same row (desktop) */
   @media (min-width:901px){.work-card[data-cat="X Banner"]{grid-column:span 4}}
-  /* Real Estate: highlighted as a double-width card below the X Banners (desktop) */
-  @media (min-width:901px){.work-card[data-cat="Real Estate Design"]{grid-column:span 8}}
+  /* Real Estate: normal-width cards, three per row like the other categories (desktop) */
+  @media (min-width:901px){.work-card[data-cat="Real Estate Design"]{grid-column:span 4}}
 
 html{scroll-padding-top:110px}
 #work,#about,#brands,#contact{scroll-margin-top:110px}
@@ -174,6 +174,45 @@ html{scroll-padding-top:110px}
 .social-icons .sicon{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex:none}
 .social-icons .sicon svg{width:20px;height:20px;fill:#fff}
 </style>
+
+<style>
+/* Category sections demo 2026-12-25: each category its own clear section */
+#work{padding-bottom:40px}
+.cat-section{background:#fff;border:1px solid var(--line);border-radius:32px;padding:34px;margin:0 0 34px;scroll-margin-top:110px}
+.cat-section-head{display:flex;align-items:center;gap:22px;background:#0b0b0b;color:#fff;border-radius:24px;padding:26px 30px;margin-bottom:28px}
+.cat-index{font-family:"Poppins",sans-serif;font-weight:800;font-size:34px;color:var(--gold);line-height:1}
+.cat-title{flex:1;min-width:0}
+.cat-title .eyebrow{color:var(--gold)}
+.cat-title h3{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;line-height:1.05;margin:6px 0 6px}
+.cat-title p{margin:0;color:#bbb;line-height:1.5;max-width:560px}
+.cat-count{flex:none;background:var(--gold);color:#111;font-weight:800;border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap}
+.cat-grid{align-items:start}
+.cat-grid .work-card{grid-column:span 4}
+@media(max-width:900px){.cat-grid .work-card{grid-column:span 6}}
+@media(max-width:620px){.cat-section{padding:18px;border-radius:24px}.cat-section-head{flex-wrap:wrap;padding:20px;gap:14px}.cat-index{font-size:26px}.cat-grid .work-card{grid-column:span 12}}
+</style>
+
+<style>
+/* Category cover demo 2026-12-25: one best design per category, click to open all */
+.cat-cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0 0 10px}
+.cat-cover{display:flex;flex-direction:column;text-align:left;background:#0b0b0b;color:#fff;border:1px solid #0b0b0b;border-radius:28px;padding:0;overflow:hidden;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.cat-cover:hover{transform:translateY(-5px);box-shadow:0 22px 45px rgba(0,0,0,.22)}
+.cat-cover:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cat-cover-img{display:block;background:#fff;height:320px;padding:14px;overflow:hidden}
+.cat-cover-img img{width:100%;height:100%;object-fit:contain;display:block}
+.cat-cover-body{display:flex;flex-direction:column;gap:7px;padding:22px 24px 24px}
+.cat-cover-top{display:flex;align-items:center;justify-content:space-between}
+.cat-cover-index{font-family:"Poppins",sans-serif;font-weight:800;font-size:24px;color:var(--gold);line-height:1}
+.cat-cover-count{background:var(--gold);color:#111;font-weight:800;border-radius:999px;padding:7px 13px;font-size:13px;white-space:nowrap}
+.cat-cover-title{font-family:"Poppins",sans-serif;font-weight:700;font-size:clamp(23px,2.4vw,30px);letter-spacing:-.03em;line-height:1.1}
+.cat-cover-best{color:#bbb;font-size:14px;line-height:1.45}
+.cat-cover-cta{margin-top:8px;font-weight:800;color:var(--gold)}
+.cat-panel[hidden],.cat-cover-grid[hidden]{display:none!important}
+.cat-back{display:inline-flex;align-items:center;gap:8px;background:#0b0b0b;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;margin:0 0 22px}
+.cat-back:hover{background:var(--gold);color:#111}
+@media(max-width:900px){.cat-cover-grid{grid-template-columns:repeat(2,1fr)}.cat-cover-img{height:280px}}
+@media(max-width:620px){.cat-cover-grid{grid-template-columns:1fr;gap:16px}.cat-cover-img{height:300px}.cat-cover-body{padding:20px}}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -202,17 +241,6 @@ html{scroll-padding-top:110px}
 </section>
 
 
-<section class="featured wrap" id="featured">
-  <div class="featured-card">
-    <img src="images/featured-real-estate.jpg" width="1536" height="1024" alt="Luxury Living Real Estate Banner Design" loading="eager">
-    <div class="featured-cap">
-      <span class="featured-badge">★ Featured Work</span>
-      <h3>Luxury Living Real Estate Banner Design</h3>
-      <p>Real Estate Design &mdash; Featured project, shown first on this portfolio.</p>
-      <a class="btn" href="#work">View All Work ↘</a>
-    </div>
-  </div>
-</section>
 
 <div class="marquee"><div class="marquee-inner">
   <span>Branding</span><span>•</span><span>Product Ads</span><span>•</span><span>Social Media Design</span><span>•</span><span>Packaging</span><span>•</span><span>Visual Identity</span><span>•</span>
@@ -222,21 +250,21 @@ html{scroll-padding-top:110px}
 <section class="section wrap" id="work">
   <div class="section-head">
     <div><div class="kicker"><span class="dot"></span> Selected Work</div><h2>My recent<br>design work.</h2></div>
-    <p>Selected work from my Dribbble portfolio, plus additional original designs uploaded for this portfolio. Everything is organized into clear categories so visitors can explore different design types.</p>
+    <p>Each category shows its best design first. Click a category to see all of its designs.</p>
   </div>
   <div class="filters">
     <button class="filter active" data-filter="All">All Work</button>
-    <button class="filter" data-filter="Product Ads">Product Ads</button>
-    <button class="filter" data-filter="Packet Design">Packet Design</button>
-    <button class="filter" data-filter="Tech & IT">Tech & IT</button>
-    <button class="filter" data-filter="Campaign & Promo">Campaign & Promo</button>
-    <button class="filter" data-filter="Bangla Creative">Bangla Creative</button>
-    <button class="filter" data-filter="Brochure Design">Brochure Design</button>
-    <button class="filter" data-filter="Facebook Banner Ads">Facebook Banner Ads</button>
-    <button class="filter" data-filter="ID Ribbon Design">ID Ribbon Design</button>
-    <button class="filter" data-filter="Real Estate Design">Real Estate Design</button>
-    <button class="filter" data-filter="X Banner">X Banner</button>
-    <button class="filter" data-filter="T-Shirt Design">T-Shirt Design</button>
+    <button class="filter" data-filter="Real Estate Design">Real Estate Design (5)</button>
+    <button class="filter" data-filter="X Banner">X Banner (8)</button>
+    <button class="filter" data-filter="T-Shirt Design">T-Shirt Design (15)</button>
+    <button class="filter" data-filter="Facebook Banner Ads">Facebook Banner Ads (4)</button>
+    <button class="filter" data-filter="Product Ads">Product Ads (9)</button>
+    <button class="filter" data-filter="Packet Design">Packet Design (6)</button>
+    <button class="filter" data-filter="Campaign &amp; Promo">Campaign &amp; Promo (5)</button>
+    <button class="filter" data-filter="Tech &amp; IT">Tech &amp; IT (6)</button>
+    <button class="filter" data-filter="Bangla Creative">Bangla Creative (2)</button>
+    <button class="filter" data-filter="Brochure Design">Brochure Design (3)</button>
+    <button class="filter" data-filter="ID Ribbon Design">ID Ribbon Design (2)</button>
   </div>
 
   <!-- PORTFOLIO ORDER RULE: best / most premium / eye-catching designs always on top.
@@ -245,160 +273,287 @@ html{scroll-padding-top:110px}
        Tech & IT, Bangla Creative, Brochure Design, ID Ribbon Design.
        Inside each category the most premium design comes first (data-premium).
        Same-category designs always stay together in one group. -->
-  <div class="grid" id="grid">
-    <div class="cat-head" data-cat="X Banner" data-premium="0"><span class="eyebrow">Category</span><h3>X Banner</h3><p>Tall standee banners that stop people in their tracks — bold, bright and impossible to miss.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="1">
-      <button class="work-open" data-open-view="true" aria-label="Open Blisbond Monitor X Banner">
-        <img src="images/x-banner-blisbond-monitor-v3-clean.jpg" width="1200" height="2612" alt="Blisbond Monitor X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>Blisbond Monitor X Banner</h3></div>
-        <span class="num">1</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="2">
-      <button class="work-open" data-open-view="true" aria-label="Open Aptech Gaming X Banner">
-        <img src="images/x-banner-aptech-gaming-v3.jpg" width="1200" height="2612" alt="Aptech Gaming X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>Aptech Gaming X Banner</h3></div>
-        <span class="num">2</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="3">
-      <button class="work-open" data-open-view="true" aria-label="Open JGINYUE Motherboard X Banner">
-        <img src="images/x-banner-jginyue-motherboard-v2.jpg" width="1200" height="2612" alt="JGINYUE Motherboard X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>JGINYUE Motherboard X Banner</h3></div>
-        <span class="num">3</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="4">
-      <button class="work-open" data-open-view="true" aria-label="Open Blisbond L940 Mouse & Headphone X Banner">
-        <img src="images/x-banner-blisbond-l940-v3-clean.jpg" width="1200" height="2612" alt="Blisbond L940 Mouse & Headphone X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>Blisbond L940 Mouse & Headphone X Banner</h3></div>
-        <span class="num">4</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="5">
-      <button class="work-open" data-open-view="true" aria-label="Open Blisbond AI Mouse & Headphone X Banner">
-        <img src="images/x-banner-blisbond-ai-mouse-v2.jpg" width="1200" height="2612" alt="Blisbond AI Mouse & Headphone X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>Blisbond AI Mouse & Headphone X Banner</h3></div>
-        <span class="num">5</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="6">
-      <button class="work-open" data-open-view="true" aria-label="Open Aptech A404MS Power Strip X Banner">
-        <img src="images/x-banner-aptech-a404ms-power-strip-v3-clean.jpg" width="1200" height="2612" alt="Aptech A404MS Power Strip X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>Aptech A404MS Power Strip X Banner</h3></div>
-        <span class="num">6</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="7">
-      <button class="work-open" data-open-view="true" aria-label="Open SKE Power & Backup Orange X Banner">
-        <img src="images/x-banner-ske-power-backup-orange-v2.jpg" width="1200" height="2612" alt="SKE Power & Backup Orange X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>SKE Power & Backup Orange X Banner</h3></div>
-        <span class="num">7</span>
-      </div>
-    </article>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="8">
-      <button class="work-open" data-open-view="true" aria-label="Open SKE Power & Backup Red X Banner">
-        <img src="images/x-banner-ske-power-backup-red-v3-clean.jpg" width="1200" height="2612" alt="SKE Power & Backup Red X Banner — stand mockup" loading="lazy">
-        <span class="view-chip">View ↗</span>
-      </button>
-      <div class="work-info">
-        <div><span class="eyebrow">X Banner</span><h3>SKE Power & Backup Red X Banner</h3></div>
-        <span class="num">8</span>
-      </div>
-    </article>
-    <div class="cat-head" data-cat="Real Estate Design" data-premium="0"><span class="eyebrow">Category</span><h3>Real Estate Design</h3><p>Premium property banners that sell the lifestyle, not just the building.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-09-25" data-cat="Real Estate Design" data-premium="9">
+
+  <div class="cat-cover-grid" id="catCoverGrid">
+    <button class="cat-cover" type="button" data-open-cat="Real Estate Design" aria-expanded="false" aria-controls="cat-real-estate-design">
+      <span class="cat-cover-img"><img src="images/featured-real-estate.jpg" alt="Luxury Living Real Estate Banner Design" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">01</span><span class="cat-cover-count">5 designs</span></span>
+        <span class="cat-cover-title">Real Estate Design</span>
+        <span class="cat-cover-best">Best: Luxury Living Real Estate Banner Design</span>
+        <span class="cat-cover-cta">View all 5 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="X Banner" aria-expanded="false" aria-controls="cat-x-banner">
+      <span class="cat-cover-img"><img src="images/x-banner-aptech-gaming-v3.jpg" alt="Aptech Gaming X Banner — stand mockup" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">02</span><span class="cat-cover-count">8 designs</span></span>
+        <span class="cat-cover-title">X Banner</span>
+        <span class="cat-cover-best">Best: Aptech Gaming X Banner</span>
+        <span class="cat-cover-cta">View all 8 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="T-Shirt Design" aria-expanded="false" aria-controls="cat-t-shirt-design">
+      <span class="cat-cover-img"><img src="images/tshirt-green-yellow-lightning-polo.jpg" alt="Datatech Green Yellow Lightning Polo" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">03</span><span class="cat-cover-count">15 designs</span></span>
+        <span class="cat-cover-title">T-Shirt Design</span>
+        <span class="cat-cover-best">Best: Datatech Green Yellow Lightning Polo</span>
+        <span class="cat-cover-cta">View all 15 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Facebook Banner Ads" aria-expanded="false" aria-controls="cat-facebook-banner-ads">
+      <span class="cat-cover-img"><img src="images/embedded-02.jpg" alt="HP M22f Monitor Product Advertisement" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">04</span><span class="cat-cover-count">4 designs</span></span>
+        <span class="cat-cover-title">Facebook Banner Ads</span>
+        <span class="cat-cover-best">Best: HP M22f Monitor Product Advertisement</span>
+        <span class="cat-cover-cta">View all 4 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Product Ads" aria-expanded="false" aria-controls="cat-product-ads">
+      <span class="cat-cover-img"><img src="images/a4tech-bloody-g230p-gaming-headphone.jpg" alt="A4TECH Bloody G230P Gaming Headphone" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">05</span><span class="cat-cover-count">9 designs</span></span>
+        <span class="cat-cover-title">Product Ads</span>
+        <span class="cat-cover-best">Best: A4TECH Bloody G230P Gaming Headphone</span>
+        <span class="cat-cover-cta">View all 9 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Packet Design" aria-expanded="false" aria-controls="cat-packet-design">
+      <span class="cat-cover-img"><img src="images/packet-organic-honeycomb-honey.jpg" alt="Organic Honeycomb Honey Packet Design" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">06</span><span class="cat-cover-count">6 designs</span></span>
+        <span class="cat-cover-title">Packet Design</span>
+        <span class="cat-cover-best">Best: Organic Honeycomb Honey Packet Design</span>
+        <span class="cat-cover-cta">View all 6 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Campaign &amp; Promo" aria-expanded="false" aria-controls="cat-campaign-promo">
+      <span class="cat-cover-img"><img src="images/work-15.jpg" alt="Hikvision Win a Tour Campaign" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">07</span><span class="cat-cover-count">5 designs</span></span>
+        <span class="cat-cover-title">Campaign &amp; Promo</span>
+        <span class="cat-cover-best">Best: Hikvision Win a Tour Campaign</span>
+        <span class="cat-cover-cta">View all 5 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Tech &amp; IT" aria-expanded="false" aria-controls="cat-tech-it">
+      <span class="cat-cover-img"><img src="images/work-14.jpg" alt="BDCOM S1200-8P2G PoE Switch" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">08</span><span class="cat-cover-count">6 designs</span></span>
+        <span class="cat-cover-title">Tech &amp; IT</span>
+        <span class="cat-cover-best">Best: BDCOM S1200-8P2G PoE Switch</span>
+        <span class="cat-cover-cta">View all 6 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Bangla Creative" aria-expanded="false" aria-controls="cat-bangla-creative">
+      <span class="cat-cover-img"><img src="images/work-20.jpg" alt="শুভ বাংলা নববর্ষ Creative" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">09</span><span class="cat-cover-count">2 designs</span></span>
+        <span class="cat-cover-title">Bangla Creative</span>
+        <span class="cat-cover-best">Best: শুভ বাংলা নববর্ষ Creative</span>
+        <span class="cat-cover-cta">View all 2 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="Brochure Design" aria-expanded="false" aria-controls="cat-brochure-design">
+      <span class="cat-cover-img"><img src="images/embedded-06.jpg" alt="Hikvision CAT6 Promotional Campaign" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">10</span><span class="cat-cover-count">3 designs</span></span>
+        <span class="cat-cover-title">Brochure Design</span>
+        <span class="cat-cover-best">Best: Hikvision CAT6 Promotional Campaign</span>
+        <span class="cat-cover-cta">View all 3 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+    <button class="cat-cover" type="button" data-open-cat="ID Ribbon Design" aria-expanded="false" aria-controls="cat-id-ribbon-design">
+      <span class="cat-cover-img"><img src="images/embedded-09.jpg" alt="Datatech ID Ribbon — Mockup" loading="eager"></span>
+      <span class="cat-cover-body">
+        <span class="cat-cover-top"><span class="cat-cover-index">11</span><span class="cat-cover-count">2 designs</span></span>
+        <span class="cat-cover-title">ID Ribbon Design</span>
+        <span class="cat-cover-best">Best: Datatech ID Ribbon — Mockup</span>
+        <span class="cat-cover-cta">View all 2 designs <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+  </div>
+  <section class="cat-section cat-panel" id="cat-real-estate-design" data-cat="Real Estate Design" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">01</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Real Estate Design</h3><p>Premium property banners that sell the lifestyle, not just the building.</p></div>
+      <span class="cat-count">5 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-09-25" data-cat="Real Estate Design" data-premium="1">
       <button class="work-open" data-open-view="true" aria-label="Open Luxury Living Real Estate Banner Design">
         <img src="images/featured-real-estate.jpg" width="1536" height="1024" alt="Luxury Living Real Estate Banner Design" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
         <div><span class="eyebrow">Real Estate Design</span><h3>Luxury Living Real Estate Banner Design</h3></div>
-        <span class="num">9</span>
+        <span class="num">1</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="10">
+<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="2">
       <button class="work-open" data-open-view="true" aria-label="Open Skyline Residence Real Estate Banner Design">
         <img src="images/real-estate-skyline-residence-banner.jpg" width="3000" height="4058" alt="Skyline Residence Real Estate Banner Design" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
         <div><span class="eyebrow">Real Estate Design</span><h3>Skyline Residence Real Estate Banner Design</h3></div>
-        <span class="num">10</span>
+        <span class="num">2</span>
       </div>
-    </article> 
-<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="11">
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="3">
       <button class="work-open" data-open-view="true" aria-label="Open Transform Your Space Real Estate Banner Design">
         <img src="images/real-estate-transform-your-space-banner.jpg" width="2656" height="3296" alt="Transform Your Space Real Estate Banner Design" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
         <div><span class="eyebrow">Real Estate Design</span><h3>Transform Your Space Real Estate Banner Design</h3></div>
-        <span class="num">11</span>
+        <span class="num">3</span>
       </div>
-    </article> 
-<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="12">
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="4">
       <button class="work-open" data-open-view="true" aria-label="Open Find the Perfect Home Real Estate Banner Design">
         <img src="images/real-estate-find-perfect-home-banner.jpg" width="2624" height="3264" alt="Find the Perfect Home Real Estate Banner Design" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
         <div><span class="eyebrow">Real Estate Design</span><h3>Find the Perfect Home Real Estate Banner Design</h3></div>
-        <span class="num">12</span>
+        <span class="num">4</span>
       </div>
-    </article> 
-<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="13">
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-25" data-cat="Real Estate Design" data-premium="5">
       <button class="work-open" data-open-view="true" aria-label="Open Dream It This Weekend Real Estate Banner Design">
         <img src="images/real-estate-dream-weekend-banner.jpg" width="3000" height="3000" alt="Dream It This Weekend Real Estate Banner Design" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
         <div><span class="eyebrow">Real Estate Design</span><h3>Dream It This Weekend Real Estate Banner Design</h3></div>
-        <span class="num">13</span>
+        <span class="num">5</span>
       </div>
-    </article><div class="cat-head" data-cat="T-Shirt Design" data-premium="0"><span class="eyebrow">Category</span><h3>T-Shirt Design</h3><p>Custom tees and polos, designed to be worn with pride.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="14">
-      <button class="work-open" data-open-view="true" aria-label="Open Datatech Blue Orange Wave Polo">
-        <img src="images/tshirt-blue-orange-wave-polo.jpg" width="1280" height="1120" alt="Datatech Blue Orange Wave Polo" loading="lazy">
+    </article>
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-x-banner" data-cat="X Banner" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">02</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>X Banner</h3><p>Tall standee banners that stop people in their tracks — bold, bright and impossible to miss.</p></div>
+      <span class="cat-count">8 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="6">
+      <button class="work-open" data-open-view="true" aria-label="Open Aptech Gaming X Banner">
+        <img src="images/x-banner-aptech-gaming-v3.jpg" width="1200" height="2612" alt="Aptech Gaming X Banner — stand mockup" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
-        <div><span class="eyebrow">T-Shirt Design</span><h3>Datatech Blue Orange Wave Polo</h3></div>
-        <span class="num">14</span>
+        <div><span class="eyebrow">X Banner</span><h3>Aptech Gaming X Banner</h3></div>
+        <span class="num">6</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="15">
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="7">
+      <button class="work-open" data-open-view="true" aria-label="Open Blisbond Monitor X Banner">
+        <img src="images/x-banner-blisbond-monitor-v3-clean.jpg" width="1200" height="2612" alt="Blisbond Monitor X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>Blisbond Monitor X Banner</h3></div>
+        <span class="num">7</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="8">
+      <button class="work-open" data-open-view="true" aria-label="Open JGINYUE Motherboard X Banner">
+        <img src="images/x-banner-jginyue-motherboard-v2.jpg" width="1200" height="2612" alt="JGINYUE Motherboard X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>JGINYUE Motherboard X Banner</h3></div>
+        <span class="num">8</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="9">
+      <button class="work-open" data-open-view="true" aria-label="Open Blisbond L940 Mouse & Headphone X Banner">
+        <img src="images/x-banner-blisbond-l940-v3-clean.jpg" width="1200" height="2612" alt="Blisbond L940 Mouse & Headphone X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>Blisbond L940 Mouse & Headphone X Banner</h3></div>
+        <span class="num">9</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="10">
+      <button class="work-open" data-open-view="true" aria-label="Open Blisbond AI Mouse & Headphone X Banner">
+        <img src="images/x-banner-blisbond-ai-mouse-v2.jpg" width="1200" height="2612" alt="Blisbond AI Mouse & Headphone X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>Blisbond AI Mouse & Headphone X Banner</h3></div>
+        <span class="num">10</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="11">
+      <button class="work-open" data-open-view="true" aria-label="Open Aptech A404MS Power Strip X Banner">
+        <img src="images/x-banner-aptech-a404ms-power-strip-v3-clean.jpg" width="1200" height="2612" alt="Aptech A404MS Power Strip X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>Aptech A404MS Power Strip X Banner</h3></div>
+        <span class="num">11</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="12">
+      <button class="work-open" data-open-view="true" aria-label="Open SKE Power & Backup Orange X Banner">
+        <img src="images/x-banner-ske-power-backup-orange-v2.jpg" width="1200" height="2612" alt="SKE Power & Backup Orange X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>SKE Power & Backup Orange X Banner</h3></div>
+        <span class="num">12</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="X Banner" data-premium="13">
+      <button class="work-open" data-open-view="true" aria-label="Open SKE Power & Backup Red X Banner">
+        <img src="images/x-banner-ske-power-backup-red-v3-clean.jpg" width="1200" height="2612" alt="SKE Power & Backup Red X Banner — stand mockup" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">X Banner</span><h3>SKE Power & Backup Red X Banner</h3></div>
+        <span class="num">13</span>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-t-shirt-design" data-cat="T-Shirt Design" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">03</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>T-Shirt Design</h3><p>Custom tees and polos, designed to be worn with pride.</p></div>
+      <span class="cat-count">15 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="14">
       <button class="work-open" data-open-view="true" aria-label="Open Datatech Green Yellow Lightning Polo">
         <img src="images/tshirt-green-yellow-lightning-polo.jpg" width="2988" height="2614" alt="Datatech Green Yellow Lightning Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
       </button>
       <div class="work-info">
         <div><span class="eyebrow">T-Shirt Design</span><h3>Datatech Green Yellow Lightning Polo</h3></div>
+        <span class="num">14</span>
+      </div>
+    </article>
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="15">
+      <button class="work-open" data-open-view="true" aria-label="Open Datatech Blue Orange Wave Polo">
+        <img src="images/tshirt-blue-orange-wave-polo.jpg" width="1280" height="1120" alt="Datatech Blue Orange Wave Polo" loading="lazy">
+        <span class="view-chip">View ↗</span>
+      </button>
+      <div class="work-info">
+        <div><span class="eyebrow">T-Shirt Design</span><h3>Datatech Blue Orange Wave Polo</h3></div>
         <span class="num">15</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="16">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="16">
       <button class="work-open" data-open-view="true" aria-label="Open iMICE Black Red Jersey">
         <img src="images/tshirt-black-red-imice-jersey.jpg" width="1700" height="1030" alt="iMICE Black Red Jersey" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -408,7 +563,7 @@ html{scroll-padding-top:110px}
         <span class="num">16</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="17">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="17">
       <button class="work-open" data-open-view="true" aria-label="Open iMICE Black Yellow Tee">
         <img src="images/tshirt-imice-black-yellow-tee.jpg" width="4000" height="3200" alt="iMICE Black Yellow Tee" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -418,7 +573,7 @@ html{scroll-padding-top:110px}
         <span class="num">17</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="18">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="18">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Yellow Orange Polo">
         <img src="images/tshirt-yellow-orange-polo.jpg" width="4000" height="3500" alt="Aptech Yellow Orange Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -428,7 +583,7 @@ html{scroll-padding-top:110px}
         <span class="num">18</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="19">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="19">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Navy Yellow Diamond Polo">
         <img src="images/tshirt-navy-yellow-diamond-polo.png" width="1280" height="1120" alt="Aptech Navy Yellow Diamond Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -438,7 +593,7 @@ html{scroll-padding-top:110px}
         <span class="num">19</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="20">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="20">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech White Navy Yellow Dotted Polo">
         <img src="images/tshirt-white-navy-yellow-dotted-polo.jpg" width="4000" height="3500" alt="Aptech White Navy Yellow Dotted Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -448,7 +603,7 @@ html{scroll-padding-top:110px}
         <span class="num">20</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="21">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="21">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech White Yellow Orange Diagonal Polo">
         <img src="images/tshirt-white-yellow-orange-diagonal-polo.jpg" width="4000" height="3500" alt="Aptech White Yellow Orange Diagonal Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -458,7 +613,7 @@ html{scroll-padding-top:110px}
         <span class="num">21</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="22">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="22">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Yellow White Brushstroke Tee">
         <img src="images/tshirt-aptech-yellow-white-brushstroke-tee.jpg" width="4000" height="3200" alt="Aptech Yellow White Brushstroke Tee" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -468,7 +623,7 @@ html{scroll-padding-top:110px}
         <span class="num">22</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="23">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="23">
       <button class="work-open" data-open-view="true" aria-label="Open Datatech Green Mountain Polo">
         <img src="images/tshirt-green-mountain-polo.jpg" width="3208" height="2807" alt="Datatech Green Mountain Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -478,7 +633,7 @@ html{scroll-padding-top:110px}
         <span class="num">23</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="24">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="24">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Navy Yellow Plain Polo">
         <img src="images/tshirt-navy-yellow-plain-polo.jpg" width="4000" height="3500" alt="Aptech Navy Yellow Plain Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -488,7 +643,7 @@ html{scroll-padding-top:110px}
         <span class="num">24</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="25">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="25">
       <button class="work-open" data-open-view="true" aria-label="Open Eid 2026 White Green Polo">
         <img src="images/tshirt-eid-2026-white-green-polo.jpg" width="2468" height="2396" alt="Eid 2026 White Green Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -498,7 +653,7 @@ html{scroll-padding-top:110px}
         <span class="num">25</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="26">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="26">
       <button class="work-open" data-open-view="true" aria-label="Open Rotary Club Blue Polo">
         <img src="images/tshirt-rotary-club-blue-polo.jpg" width="1423" height="1245" alt="Rotary Club Blue Polo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -508,7 +663,7 @@ html{scroll-padding-top:110px}
         <span class="num">26</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="27">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="27">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Beach Tank Top — Front & Back">
         <img src="images/tshirt-beach-tank-top.jpg" width="1536" height="1024" alt="Aptech Beach Tank Top — Front & Back" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -518,7 +673,7 @@ html{scroll-padding-top:110px}
         <span class="num">27</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="28">
+<article class="work-card new-upload" data-new-date="2026-12-01" data-cat="T-Shirt Design" data-premium="28">
       <button class="work-open" data-open-view="true" aria-label="Open Datatech Navy Orange Splash Polo — Front & Back">
         <img src="images/tshirt-navy-orange-splash-polo.jpg" width="2738" height="2000" alt="Datatech Navy Orange Splash Polo — Front & Back" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -528,8 +683,17 @@ html{scroll-padding-top:110px}
         <span class="num">28</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Facebook Banner Ads" data-premium="0"><span class="eyebrow">Category</span><h3>Facebook Banner Ads</h3><p>Scroll-stopping banners made for the feed.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="29">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-facebook-banner-ads" data-cat="Facebook Banner Ads" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">04</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Facebook Banner Ads</h3><p>Scroll-stopping banners made for the feed.</p></div>
+      <span class="cat-count">4 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="29">
       <button class="work-open" data-open-view="true" aria-label="Open HP M22f Monitor Product Advertisement">
         <img src="images/embedded-02.jpg" width="1536" height="1536" alt="HP M22f Monitor Product Advertisement" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -539,7 +703,7 @@ html{scroll-padding-top:110px}
         <span class="num">29</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="30">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="30">
       <button class="work-open" data-open-view="true" aria-label="Open Blisbond BBM270P Monitor Promotion">
         <img src="images/embedded-03.jpg" width="1536" height="1536" alt="Blisbond BBM270P Monitor Promotion" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -549,7 +713,7 @@ html{scroll-padding-top:110px}
         <span class="num">30</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="31">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="31">
       <button class="work-open" data-open-view="true" aria-label="Open JGINYUE H511M Motherboard Promotion">
         <img src="images/embedded-04.jpg" width="1536" height="1536" alt="JGINYUE H511M Motherboard Promotion" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -559,7 +723,7 @@ html{scroll-padding-top:110px}
         <span class="num">31</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="32">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Facebook Banner Ads" data-premium="32">
       <button class="work-open" data-open-view="true" aria-label="Open SKE Power &amp; Backup Product Banner">
         <img src="images/embedded-05.jpg" width="1536" height="468" alt="SKE Power &amp; Backup Product Banner" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -569,8 +733,17 @@ html{scroll-padding-top:110px}
         <span class="num">32</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Product Ads" data-premium="0"><span class="eyebrow">Category</span><h3>Product Ads</h3><p>Products, presented beautifully.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Product Ads" data-premium="33">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-product-ads" data-cat="Product Ads" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">05</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Product Ads</h3><p>Products, presented beautifully.</p></div>
+      <span class="cat-count">9 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Product Ads" data-premium="33">
       <button class="work-open" data-open-view="true" aria-label="Open A4TECH Bloody G230P Gaming Headphone">
         <img src="images/a4tech-bloody-g230p-gaming-headphone.jpg" width="1200" height="1200" alt="A4TECH Bloody G230P Gaming Headphone" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -580,7 +753,7 @@ html{scroll-padding-top:110px}
         <span class="num">33</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="34">
+<article class="work-card" data-cat="Product Ads" data-premium="34">
       <button class="work-open" data-open-view="true" aria-label="Open iMICE HD-410 Gaming Headset">
         <img src="images/work-05.jpg" width="900" height="900" alt="iMICE HD-410 Gaming Headset" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -590,7 +763,7 @@ html{scroll-padding-top:110px}
         <span class="num">34</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="35">
+<article class="work-card" data-cat="Product Ads" data-premium="35">
       <button class="work-open" data-open-view="true" aria-label="Open iMICE GK-500 Gaming Keyboard">
         <img src="images/work-02.jpg" width="900" height="900" alt="iMICE GK-500 Gaming Keyboard" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -600,7 +773,7 @@ html{scroll-padding-top:110px}
         <span class="num">35</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="36">
+<article class="work-card" data-cat="Product Ads" data-premium="36">
       <button class="work-open" data-open-view="true" aria-label="Open UniView MW3222-X Monitor">
         <img src="images/work-03.jpg" width="900" height="900" alt="UniView MW3222-X Monitor" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -610,7 +783,7 @@ html{scroll-padding-top:110px}
         <span class="num">36</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="37">
+<article class="work-card" data-cat="Product Ads" data-premium="37">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech A28BT / A29BT Speakers">
         <img src="images/work-01.jpg" width="900" height="900" alt="Aptech A28BT / A29BT Speakers" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -620,7 +793,7 @@ html{scroll-padding-top:110px}
         <span class="num">37</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="38">
+<article class="work-card" data-cat="Product Ads" data-premium="38">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech P740W Keyboard & Mouse">
         <img src="images/work-04.jpg" width="900" height="900" alt="Aptech P740W Keyboard & Mouse" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -630,7 +803,7 @@ html{scroll-padding-top:110px}
         <span class="num">38</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="39">
+<article class="work-card" data-cat="Product Ads" data-premium="39">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech 200W Power Supply">
         <img src="images/work-07.jpg" width="900" height="900" alt="Aptech 200W Power Supply" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -640,7 +813,7 @@ html{scroll-padding-top:110px}
         <span class="num">39</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="40">
+<article class="work-card" data-cat="Product Ads" data-premium="40">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech A252 Smart Power Socket">
         <img src="images/work-08.jpg" width="900" height="900" alt="Aptech A252 Smart Power Socket" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -650,7 +823,7 @@ html{scroll-padding-top:110px}
         <span class="num">40</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Product Ads" data-premium="41">
+<article class="work-card" data-cat="Product Ads" data-premium="41">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech PA10 / PA20 Adapters">
         <img src="images/work-06.jpg" width="900" height="900" alt="Aptech PA10 / PA20 Adapters" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -660,8 +833,17 @@ html{scroll-padding-top:110px}
         <span class="num">41</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Packet Design" data-premium="0"><span class="eyebrow">Category</span><h3>Packet Design</h3><p>Packaging that sells the product before it is even opened.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-12-09" data-cat="Packet Design" data-premium="42">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-packet-design" data-cat="Packet Design" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">06</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Packet Design</h3><p>Packaging that sells the product before it is even opened.</p></div>
+      <span class="cat-count">6 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-12-09" data-cat="Packet Design" data-premium="42">
       <button class="work-open" data-open-view="true" aria-label="Open Organic Honeycomb Honey Packet Design">
         <img src="images/packet-organic-honeycomb-honey.jpg" width="1600" height="1000" alt="Organic Honeycomb Honey Packet Design" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -671,7 +853,7 @@ html{scroll-padding-top:110px}
         <span class="num">42</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="43">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="43">
       <button class="work-open" data-open-view="true" aria-label="Open JGINYUE H81M-H Motherboard Packet Design">
         <img src="images/packet-jginyue-h81m-h.jpg" width="2400" height="1500" alt="JGINYUE H81M-H Motherboard Packet Design" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -681,7 +863,7 @@ html{scroll-padding-top:110px}
         <span class="num">43</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="44">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="44">
       <button class="work-open" data-open-view="true" aria-label="Open JGINYUE H311M-HD4 ARGB Motherboard Packet Design">
         <img src="images/packet-jginyue-h311m-hd4-argb.jpg" width="2400" height="1500" alt="JGINYUE H311M-HD4 ARGB Motherboard Packet Design" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -691,7 +873,7 @@ html{scroll-padding-top:110px}
         <span class="num">44</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="45">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="45">
       <button class="work-open" data-open-view="true" aria-label="Open JGINYUE H511M-PRO Motherboard Packet Design">
         <img src="images/packet-jginyue-h511m-pro.jpg" width="2400" height="1500" alt="JGINYUE H511M-PRO Motherboard Packet Design" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -701,7 +883,7 @@ html{scroll-padding-top:110px}
         <span class="num">45</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="46">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="46">
       <button class="work-open" data-open-view="true" aria-label="Open STARMAX CCTV SA82 Adapter Packet Design">
         <img src="images/packet-starmax-cctv-sa82-adapter.jpg" width="2400" height="1500" alt="STARMAX CCTV SA82 Adapter Packet Design" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -711,7 +893,7 @@ html{scroll-padding-top:110px}
         <span class="num">46</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="47">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Packet Design" data-premium="47">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech AX650B Power Supply Packet Design">
         <img src="images/packet-aptech-ax650b-power-supply.jpg" width="2400" height="1500" alt="Aptech AX650B Power Supply Packet Design" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -721,8 +903,17 @@ html{scroll-padding-top:110px}
         <span class="num">47</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Campaign & Promo" data-premium="0"><span class="eyebrow">Category</span><h3>Campaign & Promo</h3><p>Campaigns and offers that grab attention at first glance.</p></div>
-    <article class="work-card" data-cat="Campaign & Promo" data-premium="48">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-campaign-promo" data-cat="Campaign &amp; Promo" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">07</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Campaign &amp; Promo</h3><p>Campaigns and offers that grab attention at first glance.</p></div>
+      <span class="cat-count">5 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card" data-cat="Campaign & Promo" data-premium="48">
       <button class="work-open" data-open-view="true" aria-label="Open Hikvision Win a Tour Campaign">
         <img src="images/work-15.jpg" width="900" height="1274" alt="Hikvision Win a Tour Campaign" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -732,7 +923,7 @@ html{scroll-padding-top:110px}
         <span class="num">48</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Campaign & Promo" data-premium="49">
+<article class="work-card" data-cat="Campaign & Promo" data-premium="49">
       <button class="work-open" data-open-view="true" aria-label="Open Datatech Grand Opening">
         <img src="images/work-16.jpg" width="900" height="1125" alt="Datatech Grand Opening" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -742,7 +933,7 @@ html{scroll-padding-top:110px}
         <span class="num">49</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Campaign & Promo" data-premium="50">
+<article class="work-card" data-cat="Campaign & Promo" data-premium="50">
       <button class="work-open" data-open-view="true" aria-label="Open EZVIZ H80X Smart Camera">
         <img src="images/work-17.jpg" width="900" height="900" alt="EZVIZ H80X Smart Camera" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -752,7 +943,7 @@ html{scroll-padding-top:110px}
         <span class="num">50</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Campaign & Promo" data-premium="51">
+<article class="work-card" data-cat="Campaign & Promo" data-premium="51">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Travel Promotion">
         <img src="images/work-18.jpg" width="736" height="920" alt="Aptech Travel Promotion" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -762,8 +953,7 @@ html{scroll-padding-top:110px}
         <span class="num">51</span>
       </div>
     </article>
-    
-    <article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Campaign & Promo" data-premium="52">
+<article class="work-card new-upload" data-new-date="2026-12-03" data-cat="Campaign & Promo" data-premium="52">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Thailand Coral Island Tour Billboard Mockup">
         <img src="images/aptech-thailand-coral-island-billboard-mockup.jpg" width="2384" height="1008" alt="Aptech Thailand Coral Island Tour Billboard Mockup" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -773,8 +963,17 @@ html{scroll-padding-top:110px}
         <span class="num">52</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Tech & IT" data-premium="0"><span class="eyebrow">Category</span><h3>Tech & IT</h3><p>Clean, sharp designs for tech brands.</p></div>
-    <article class="work-card" data-cat="Tech & IT" data-premium="53">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-tech-it" data-cat="Tech &amp; IT" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">08</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Tech &amp; IT</h3><p>Clean, sharp designs for tech brands.</p></div>
+      <span class="cat-count">6 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card" data-cat="Tech & IT" data-premium="53">
       <button class="work-open" data-open-view="true" aria-label="Open BDCOM S1200-8P2G PoE Switch">
         <img src="images/work-14.jpg" width="900" height="900" alt="BDCOM S1200-8P2G PoE Switch" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -784,7 +983,7 @@ html{scroll-padding-top:110px}
         <span class="num">53</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Tech & IT" data-premium="54">
+<article class="work-card" data-cat="Tech & IT" data-premium="54">
       <button class="work-open" data-open-view="true" aria-label="Open iMICE AN-350 Gaming Combo">
         <img src="images/work-10.jpg" width="900" height="900" alt="iMICE AN-350 Gaming Combo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -794,7 +993,7 @@ html{scroll-padding-top:110px}
         <span class="num">54</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Tech & IT" data-premium="55">
+<article class="work-card" data-cat="Tech & IT" data-premium="55">
       <button class="work-open" data-open-view="true" aria-label="Open iMICE AN-500 Wireless Combo">
         <img src="images/work-12.jpg" width="900" height="900" alt="iMICE AN-500 Wireless Combo" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -804,7 +1003,7 @@ html{scroll-padding-top:110px}
         <span class="num">55</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Tech & IT" data-premium="56">
+<article class="work-card" data-cat="Tech & IT" data-premium="56">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech A605 Power Strip">
         <img src="images/work-11.jpg" width="900" height="900" alt="Aptech A605 Power Strip" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -814,7 +1013,7 @@ html{scroll-padding-top:110px}
         <span class="num">56</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Tech & IT" data-premium="57">
+<article class="work-card" data-cat="Tech & IT" data-premium="57">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech A450 / A350 Power Supply">
         <img src="images/work-13.jpg" width="700" height="840" alt="Aptech A450 / A350 Power Supply" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -824,7 +1023,7 @@ html{scroll-padding-top:110px}
         <span class="num">57</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Tech & IT" data-premium="58">
+<article class="work-card" data-cat="Tech & IT" data-premium="58">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech CAT-6E Cable">
         <img src="images/work-09.jpg" width="900" height="1125" alt="Aptech CAT-6E Cable" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -834,9 +1033,17 @@ html{scroll-padding-top:110px}
         <span class="num">58</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Bangla Creative" data-premium="0"><span class="eyebrow">Category</span><h3>Bangla Creative</h3><p>Creative designs with a Bangla heart.</p></div>
-    
-    <article class="work-card" data-cat="Bangla Creative" data-premium="59">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-bangla-creative" data-cat="Bangla Creative" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">09</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Bangla Creative</h3><p>Creative designs with a Bangla heart.</p></div>
+      <span class="cat-count">2 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card" data-cat="Bangla Creative" data-premium="59">
       <button class="work-open" data-open-view="true" aria-label="Open শুভ বাংলা নববর্ষ Creative">
         <img src="images/work-20.jpg" width="900" height="900" alt="শুভ বাংলা নববর্ষ Creative" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -846,7 +1053,7 @@ html{scroll-padding-top:110px}
         <span class="num">59</span>
       </div>
     </article>
-    <article class="work-card" data-cat="Bangla Creative" data-premium="60">
+<article class="work-card" data-cat="Bangla Creative" data-premium="60">
       <button class="work-open" data-open-view="true" aria-label="Open Aptech Fiber Cable Campaign">
         <img src="images/work-21.jpg" width="900" height="900" alt="Aptech Fiber Cable Campaign" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -856,8 +1063,17 @@ html{scroll-padding-top:110px}
         <span class="num">60</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="Brochure Design" data-premium="0"><span class="eyebrow">Category</span><h3>Brochure Design</h3><p>Brochures that tell the full story, page by page.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Brochure Design" data-premium="61">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-brochure-design" data-cat="Brochure Design" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">10</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>Brochure Design</h3><p>Brochures that tell the full story, page by page.</p></div>
+      <span class="cat-count">3 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Brochure Design" data-premium="61">
       <button class="work-open" data-open-view="true" aria-label="Open Hikvision CAT6 Promotional Campaign">
         <img src="images/embedded-06.jpg" width="1536" height="1536" alt="Hikvision CAT6 Promotional Campaign" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -867,7 +1083,7 @@ html{scroll-padding-top:110px}
         <span class="num">61</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Brochure Design" data-premium="62">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Brochure Design" data-premium="62">
       <button class="work-open" data-open-view="true" aria-label="Open Hikvision September Product Promotion">
         <img src="images/embedded-07.jpg" width="1085" height="1536" alt="Hikvision September Product Promotion" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -877,7 +1093,7 @@ html{scroll-padding-top:110px}
         <span class="num">62</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Brochure Design" data-premium="63">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="Brochure Design" data-premium="63">
       <button class="work-open" data-open-view="true" aria-label="Open Dahua September Product Promotion">
         <img src="images/embedded-08.jpg" width="1085" height="1536" alt="Dahua September Product Promotion" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -887,8 +1103,17 @@ html{scroll-padding-top:110px}
         <span class="num">63</span>
       </div>
     </article>
-    <div class="cat-head" data-cat="ID Ribbon Design" data-premium="0"><span class="eyebrow">Category</span><h3>ID Ribbon Design</h3><p>Identity, worn with pride.</p></div>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="ID Ribbon Design" data-premium="64">
+    </div>
+  </section>
+  <section class="cat-section cat-panel" id="cat-id-ribbon-design" data-cat="ID Ribbon Design" hidden>
+    <button class="cat-back" type="button" data-close-cat>← All Categories</button>
+    <div class="cat-section-head">
+      <span class="cat-index">11</span>
+      <div class="cat-title"><span class="eyebrow">Category</span><h3>ID Ribbon Design</h3><p>Identity, worn with pride.</p></div>
+      <span class="cat-count">2 designs</span>
+    </div>
+    <div class="grid cat-grid">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="ID Ribbon Design" data-premium="64">
       <button class="work-open" data-open-view="true" aria-label="Open Datatech ID Ribbon — Mockup">
         <img src="images/embedded-09.jpg" width="1536" height="1229" alt="Datatech ID Ribbon — Mockup" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -898,7 +1123,7 @@ html{scroll-padding-top:110px}
         <span class="num">64</span>
       </div>
     </article>
-    <article class="work-card new-upload" data-new-date="2026-09-23" data-cat="ID Ribbon Design" data-premium="65">
+<article class="work-card new-upload" data-new-date="2026-09-23" data-cat="ID Ribbon Design" data-premium="65">
       <button class="work-open" data-open-view="true" aria-label="Open Datatech ID Ribbon — Flat Artwork">
         <img src="images/embedded-10.jpg" width="1536" height="1536" alt="Datatech ID Ribbon — Flat Artwork" loading="lazy">
         <span class="view-chip">View ↗</span>
@@ -908,7 +1133,8 @@ html{scroll-padding-top:110px}
         <span class="num">65</span>
       </div>
     </article>
-  </div>
+    </div>
+  </section>
 </section>
 
 <section class="section wrap" id="about">
@@ -1068,47 +1294,48 @@ document.querySelectorAll('.work-open[data-open-view]').forEach(button => {
   button.addEventListener('click', () => openLightbox(button));
 });
 
-// Category grouping: same-category designs always stay together, in one group.
-// Order: Real Estate, X Banner, T-Shirt Design, Facebook Banner Ads, Product Ads, Packet Design, Campaign & Promo, Tech & IT,
-// Bangla Creative, Brochure Design, ID Ribbon Design. Most premium / eye-catching first inside a group.
-(function sortPortfolioByCategory(){
-  const grid = document.getElementById('grid');
-  if (!grid) return;
-  const order = ['X Banner','Real Estate Design','T-Shirt Design','Facebook Banner Ads','Product Ads','Packet Design','Campaign & Promo','Tech & IT','Bangla Creative','Brochure Design','ID Ribbon Design'];
-  const cards = Array.from(grid.children);
-  cards.sort((a, b) => {
-    const ca = order.indexOf(a.dataset.cat);
-    const cb = order.indexOf(b.dataset.cat);
-    if (ca !== cb) return (ca < 0 ? 99 : ca) - (cb < 0 ? 99 : cb);
-    const pa = parseInt(a.dataset.premium || '99', 10);
-    const pb = parseInt(b.dataset.premium || '99', 10);
-    if (pa !== pb) return pa - pb;
-    const da = a.dataset.newDate || '';
-    const db = b.dataset.newDate || '';
-    if (da && db) return db.localeCompare(da);
-    if (da) return -1;
-    if (db) return 1;
-    return 0;
-  });
-  cards.forEach(card => grid.appendChild(card));
-})();
-
-// Category tags: one click shows only the matching category group.
+// Category covers: home shows one best design per category; click opens all its designs.
+const coverGrid = document.getElementById('catCoverGrid');
+const panels = document.querySelectorAll('.cat-panel');
+const covers = document.querySelectorAll('.cat-cover');
 const filterButtons = document.querySelectorAll('.filter');
-const workCards = document.querySelectorAll('.work-card');
+function setActiveFilter(category){
+  filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === category));
+}
+function openCategory(category, scroll = true){
+  let found = false;
+  panels.forEach(sec => {
+    const show = sec.dataset.cat === category;
+    sec.hidden = !show;
+    if (show) found = true;
+  });
+  if (!found) return closeCategory(scroll);
+  coverGrid.hidden = true;
+  covers.forEach(c => c.setAttribute('aria-expanded', c.dataset.openCat === category ? 'true' : 'false'));
+  setActiveFilter(category);
+  if (scroll) document.getElementById('work')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeCategory(scroll = true){
+  panels.forEach(sec => { sec.hidden = true; });
+  coverGrid.hidden = false;
+  covers.forEach(c => c.setAttribute('aria-expanded','false'));
+  setActiveFilter('All');
+  if (scroll) document.getElementById('work')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+covers.forEach(c => c.addEventListener('click', () => openCategory(c.dataset.openCat)));
+document.querySelectorAll('[data-close-cat]').forEach(b => b.addEventListener('click', () => closeCategory()));
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
-    filterButtons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const category = btn.dataset.filter;
-    workCards.forEach(card => {
-      card.style.display = (category === 'All' || card.dataset.cat === category) ? '' : 'none';
-    });
-    document.querySelectorAll('.cat-head').forEach(head => {
-      head.style.display = (category === 'All' || head.dataset.cat === category) ? '' : 'none';
-    });
+    if (btn.dataset.filter === 'All') closeCategory();
+    else openCategory(btn.dataset.filter);
   });
 });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !modal.classList.contains('show')) closeCategory(false);
+});
+// Deep link: #cat-<slug> opens that category (used for checking/screenshots).
+const hashPanel = document.querySelector('.cat-panel' + (location.hash.startsWith('#cat-') ? location.hash : ':not(*)'));
+if (hashPanel) openCategory(hashPanel.dataset.cat, true);
 </script>
 <button id="toTop" aria-label="Back to top">↑</button>
 <script>
