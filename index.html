@@ -193,7 +193,9 @@ html{scroll-padding-top:110px}
 </style>
 
 <style>
-/* Category cover demo 2026-12-25: one best design per category, click to open all */
+/* Category cover 2026-12-26 corrected: single best cover per category, ONLY X Banner shows two side by side */
+.cat-cover-img--double{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.cat-cover-img--double img{min-width:0}
 .cat-cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0 0 10px}
 .cat-cover{display:flex;flex-direction:column;text-align:left;background:#0b0b0b;color:#fff;border:1px solid #0b0b0b;border-radius:28px;padding:0;overflow:hidden;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
 .cat-cover:hover{transform:translateY(-5px);box-shadow:0 22px 45px rgba(0,0,0,.22)}
@@ -212,6 +214,16 @@ html{scroll-padding-top:110px}
 .cat-back:hover{background:var(--gold);color:#111}
 @media(max-width:900px){.cat-cover-grid{grid-template-columns:repeat(2,1fr)}.cat-cover-img{height:280px}}
 @media(max-width:620px){.cat-cover-grid{grid-template-columns:1fr;gap:16px}.cat-cover-img{height:300px}.cat-cover-body{padding:20px}}
+</style>
+
+<style>
+/* Real Estate opened panel 2026-12-26: dark Luxury Living large full-width on top, remaining 4 in 2x2 grid */
+#cat-real-estate-design .cat-grid .work-card:first-child{grid-column:1/-1}
+#cat-real-estate-design .cat-grid .work-card:nth-child(n+2){grid-column:span 6}
+@media(max-width:620px){
+  #cat-real-estate-design .cat-grid{gap:14px}
+  #cat-real-estate-design .cat-grid .work-card:nth-child(n+2) .work-info h3{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -250,7 +262,7 @@ html{scroll-padding-top:110px}
 <section class="section wrap" id="work">
   <div class="section-head">
     <div><div class="kicker"><span class="dot"></span> Selected Work</div><h2>My recent<br>design work.</h2></div>
-    <p>Each category shows its best design first. Click a category to see all of its designs.</p>
+    <p>Each category shows its best designs first. Click a category to see all of its designs.</p>
   </div>
   <div class="filters">
     <button class="filter active" data-filter="All">All Work</button>
@@ -285,11 +297,11 @@ html{scroll-padding-top:110px}
       </span>
     </button>
     <button class="cat-cover" type="button" data-open-cat="X Banner" aria-expanded="false" aria-controls="cat-x-banner">
-      <span class="cat-cover-img"><img src="images/x-banner-aptech-gaming-v3.jpg" alt="Aptech Gaming X Banner — stand mockup" loading="eager"></span>
+      <span class="cat-cover-img cat-cover-img--double"><img src="images/x-banner-aptech-gaming-v3.jpg" alt="Aptech Gaming X Banner — stand mockup" loading="eager"><img src="images/x-banner-blisbond-monitor-v3-clean.jpg" alt="Blisbond Monitor X Banner — stand mockup" loading="eager"></span>
       <span class="cat-cover-body">
         <span class="cat-cover-top"><span class="cat-cover-index">02</span><span class="cat-cover-count">8 designs</span></span>
         <span class="cat-cover-title">X Banner</span>
-        <span class="cat-cover-best">Best: Aptech Gaming X Banner</span>
+        <span class="cat-cover-best">Best: Aptech Gaming X Banner + Blisbond Monitor X Banner</span>
         <span class="cat-cover-cta">View all 8 designs <span aria-hidden="true">→</span></span>
       </span>
     </button>
